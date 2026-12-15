@@ -10,7 +10,7 @@ export default function StoreProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const storeRef = useRef<AppStore>();
+  const storeRef = useRef<AppStore | null>(null);
   
   if (!storeRef.current) {
     storeRef.current = makeStore();
@@ -51,5 +51,5 @@ export default function StoreProvider({
     return unsubscribe;
   }, []);
 
-  return <Provider store={storeRef.current}>{children}</Provider>;
+  return <Provider store={storeRef.current!}>{children}</Provider>;
 }
