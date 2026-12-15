@@ -67,11 +67,47 @@ export default function ProductPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-8 py-16">
-        <div className="flex items-center justify-center min-h-[400px]">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0d5cb6] mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading product...</p>
+      <div className="container mx-auto px-8 py-8">
+        {/* Back Button Skeleton */}
+        <div className="h-6 w-40 bg-gray-200 rounded mb-6 animate-pulse" />
+
+        {/* Product Detail Skeleton */}
+        <div className="bg-white rounded-xl shadow-lg p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Image Skeleton */}
+            <div className="bg-gray-200 rounded-lg h-[500px] animate-pulse" />
+
+            {/* Details Skeleton */}
+            <div className="flex flex-col space-y-6">
+              {/* Category Badge */}
+              <div className="h-8 w-24 bg-gray-200 rounded-full animate-pulse" />
+              
+              {/* Title */}
+              <div className="space-y-3">
+                <div className="h-8 bg-gray-200 rounded animate-pulse" />
+                <div className="h-8 bg-gray-200 rounded w-3/4 animate-pulse" />
+              </div>
+              
+              {/* Rating */}
+              <div className="h-6 bg-gray-200 rounded w-32 animate-pulse" />
+              
+              {/* Price */}
+              <div className="h-16 bg-gray-200 rounded w-48 animate-pulse" />
+              
+              {/* Description */}
+              <div className="space-y-2">
+                <div className="h-6 bg-gray-200 rounded animate-pulse" />
+                <div className="h-4 bg-gray-200 rounded animate-pulse" />
+                <div className="h-4 bg-gray-200 rounded animate-pulse" />
+                <div className="h-4 bg-gray-200 rounded w-3/4 animate-pulse" />
+              </div>
+              
+              {/* Quantity */}
+              <div className="h-10 bg-gray-200 rounded w-40 animate-pulse" />
+              
+              {/* Add to Cart Button */}
+              <div className="h-14 bg-gray-200 rounded animate-pulse" />
+            </div>
           </div>
         </div>
       </div>
