@@ -23,7 +23,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
   };
 
   return (
-    <Link href={`/product/${product.id}`} className="block">
+    <Link 
+      href={`/product/${product.id}`} 
+      prefetch={false}
+      className="block"
+    >
       <div className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden h-full flex flex-col cursor-pointer">
         {/* Product Image */}
         <div className="relative w-full h-64 bg-gray-100 flex items-center justify-center p-4 group">
