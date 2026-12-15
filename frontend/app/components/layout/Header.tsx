@@ -1,0 +1,64 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { Search, ShoppingCart } from 'lucide-react';
+
+interface HeaderProps {
+  cartItemCount?: number;
+  onSearch?: (query: string) => void;
+}
+
+const Header: React.FC<HeaderProps> = ({ cartItemCount = 0, onSearch }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (onSearch) {
+      onSearch(searchQuery);
+    }
+  };
+
+  return (
+    <header className="bg-[#0d5cb6] h-[82px] px-8 flex items-center justify-between shadow-md">
+      {/* Logo */}
+      <Link href="/" className="flex items-center">
+        <h1 className="text-white text-[32px] font-bold tracking-tight hover:opacity-90 transition-opacity">
+          Logo
+        </h1>
+      </Link>
+
+      {/* Search Bar */}
+      <form onSubmit={handleSearchSubmit} className="flex-1 max-w-[320px] mx-8">
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <Search className="h-5 w-5 text-white/70" />
+          </div>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search for products..."
+            className="w-full h-[48px] pl-12 pr-4 bg-transparent border border-white/30 rounded-lg text-white placeholder:text-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all"
+            aria-label="Search for products"
+          />
+        </div>
+      </form>
+
+      {/* Cart Button with Badge */}
+      <Link href="/cart">
+        <button className="relative bg-[#0a4a94] hover:bg-[#083d7a] h-[48px] px-6 rounded-lg flex items-center gap-2 text-white font-medium transition-colors">
+          <ShoppingCart className="h-5 w-5" />
+          <span>Cart</span>
+          {cartItemCount > 0 && (
+            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-6 w-6 flex items-center justify-center">
+              {cartItemCount > 99 ? '99+' : cartItemCount}
+            </span>
+          )}
+        </button>
+      </Link>
+    </header>
+  );
+};
+
+export default Header;
