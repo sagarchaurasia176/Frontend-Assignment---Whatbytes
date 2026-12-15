@@ -16,16 +16,17 @@ interface ProductCardProps {
 const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault(); // Prevent navigation when clicking button
+    e.stopPropagation(); // Stop event from bubbling to Link
     if (onAddToCart) {
       onAddToCart(product);
     }
   };
 
   return (
-    <Link href={`/product/${product.id}`}>
-      <div className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden h-full flex flex-col group cursor-pointer">
+    <Link href={`/product/${product.id}`} className="block">
+      <div className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden h-full flex flex-col cursor-pointer">
         {/* Product Image */}
-        <div className="relative w-full h-64 bg-gray-100 flex items-center justify-center p-4">
+        <div className="relative w-full h-64 bg-gray-100 flex items-center justify-center p-4 group">
           <Image
             src={product.image}
             alt={product.title}
