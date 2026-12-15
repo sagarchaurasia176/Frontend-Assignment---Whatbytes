@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import ClientLayout from "./components/ClientLayout";
 import StoreProvider from "./store/StoreProvider";
@@ -27,26 +28,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-gray-50">
-        <StoreProvider>
-          <ClientLayout>{children}</ClientLayout>
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              duration: 3000,
-              style: {
-                background: '#363636',
-                color: '#fff',
-              },
-              success: {
+        <Suspense fallback={null}>
+          <StoreProvider>
+            <ClientLayout>{children}</ClientLayout>
+            <Toaster
+              position="top-right"
+              toastOptions={{
                 duration: 3000,
-                iconTheme: {
-                  primary: '#0d5cb6',
-                  secondary: '#fff',
+                style: {
+                  background: '#363636',
+                  color: '#fff',
                 },
-              },
-            }}
-          />
-        </StoreProvider>
+                success: {
+                  duration: 3000,
+                  iconTheme: {
+                    primary: '#0d5cb6',
+                    secondary: '#fff',
+                  },
+                },
+              }}
+            />
+          </StoreProvider>
+        </Suspense>
       </body>
     </html>
   );

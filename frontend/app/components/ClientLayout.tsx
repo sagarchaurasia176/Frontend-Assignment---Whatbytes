@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { usePathname, useSearchParams, useRouter } from 'next/navigation';
+import { useCallback } from 'react';
 import Header from './layout/Header';
 import Footer from './layout/Footer';
 
@@ -14,7 +15,7 @@ const ClientLayout: React.FC<ClientLayoutProps> = ({ children }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const handleSearch = (query: string) => {
+  const handleSearch = useCallback((query: string) => {
     // Only handle search on home page
     if (pathname === '/') {
       const params = new URLSearchParams(searchParams.toString());
@@ -30,7 +31,7 @@ const ClientLayout: React.FC<ClientLayoutProps> = ({ children }) => {
         scroll: false,
       });
     }
-  };
+  }, [pathname, searchParams, router]);
 
   return (
     <>
