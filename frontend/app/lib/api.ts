@@ -17,10 +17,13 @@ const apiClient = axios.create({
  */
 export async function fetchProducts(): Promise<Product[]> {
   try {
+    console.log('Fetching products from API...');
     const response = await apiClient.get<Product[]>('/products');
+    console.log(`Fetched ${response.data.length} products`);
     return response.data;
   } catch (error) {
     console.error('Error fetching products:', error);
+    // Return empty array on error
     return [];
   }
 }
