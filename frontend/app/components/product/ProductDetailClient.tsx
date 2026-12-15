@@ -37,7 +37,7 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
       `Added ${quantity} ${quantity > 1 ? 'items' : 'item'} to cart`,
       {
         style: {
-          background: '#0d5cb6',
+          background: 'white',
           color: '#fff',
         },
       }
