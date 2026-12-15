@@ -3,14 +3,16 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Search, ShoppingCart } from 'lucide-react';
+import { useAppSelector } from '@/app/store/hooks';
+import { selectCartItemCount } from '@/app/store/cartSlice';
 
 interface HeaderProps {
-  cartItemCount?: number;
   onSearch?: (query: string) => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ cartItemCount = 0, onSearch }) => {
+const Header: React.FC<HeaderProps> = ({ onSearch }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const cartItemCount = useAppSelector(selectCartItemCount);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -6,6 +6,8 @@ import Sidebar from './filters/Sidebar';
 import ProductGrid from './product/ProductGrid';
 import { useProductFilters } from '@/app/hooks/useProductFilters';
 import { filterProducts } from '@/app/lib/utils';
+import { useAppDispatch } from '@/app/store/hooks';
+import { addItem } from '@/app/store/cartSlice';
 
 interface ProductListingClientProps {
   products: Product[];
@@ -15,6 +17,7 @@ const ProductListingClient: React.FC<ProductListingClientProps> = ({
   products,
 }) => {
   const { filters, updateFilters } = useProductFilters();
+  const dispatch = useAppDispatch();
 
   // Filter products based on current filter state
   const filteredProducts = useMemo(() => {
@@ -32,9 +35,14 @@ const ProductListingClient: React.FC<ProductListingClientProps> = ({
     });
   };
 
-  // Handle search from Header
-  const handleSearch = (searchQuery: string) => {
-    updateFilters({ search: searchQuery });
+  // Handle add to cart
+  const handleAddToCart = (product: Product) => {
+    dispatch(addItem({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      image: product.image,
+    }));
   };
 
   return (
@@ -56,7 +64,7 @@ const ProductListingClient: React.FC<ProductListingClientProps> = ({
         </div>
 
         {/* Product Grid */}
-        <ProductGrid products={filteredProducts} />
+        <ProductGrid products={filteredProducts} onAddToCart={handleAddToCart} />
       </div>
     </div>
   );
