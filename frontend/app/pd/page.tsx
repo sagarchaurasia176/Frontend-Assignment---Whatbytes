@@ -1,5 +1,9 @@
 import { fetchProducts } from '../lib/api';
 
+// Force dynamic rendering - don't cache this page
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function TestPage() {
   let products = [] as any;
   let error = null;
