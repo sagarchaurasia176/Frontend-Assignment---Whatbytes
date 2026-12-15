@@ -1,0 +1,92 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { ShoppingBag, ArrowLeft } from 'lucide-react';
+import { useAppSelector, useAppDispatch } from '@/app/store/hooks';
+import { selectCartItems, selectCartTotal, updateQuantity, removeItem } from '@/app/store/cartSlice';
+import CartItem from '@/app/components/cart/CartItem';
+import CartSummary from '@/app/components/cart/CartSummary';
+
+export default function CartPage() {
+  const cartItems = useAppSelector(selectCartItems);
+  const subtotal = useAppSelector(selectCartTotal);
+  const dispatch = useAppDispatch();
+
+  const handleUpdateQuantity = (id: number, quantity: number) => {
+    dispatch(updateQuantity({ id, quantity }));
+  };
+
+  const handleRemoveItem = (id: number) => {
+    dispatch(removeItem(id));
+  };
+
+  // Empty cart state
+  if (cartItems.length === 0) {
+    return (
+      <div className="container mx-auto px-8 py-16">
+        <div className="max-w-md mx-auto text-center">
+          <div className="flex justify-center mb-6">
+            <ShoppingBag className="w-24 h-24 text-gray-300" />
+          </div>
+          
+          <h1 className="text-4xl font-bold text-gray-800 mb-4">
+            Your Cart is Empty
+          </h1>
+          
+          <p className="text-gray-600 mb-8">
+            Looks like you haven't added anything to your cart yet. Start shopping to fill it up!
+          </p>
+          
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 bg-[#0d5cb6] hover:bg-[#0a4a94] text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            Continue Shopping
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // Cart with items
+  return (
+    <div className="container mx-auto px-8 py-8">
+      {/* Back Button */}
+      <Link
+        href="/"
+        className="flex items-center gap-2 text-gray-600 hover:text-[#0d5cb6] mb-6 transition-colors"
+      >
+        <ArrowLeft className="w-5 h-5" />
+        <span className="font-medium">Continue Shopping</span>
+      </Link>
+
+      {/* Page Title */}
+      <h1 className="text-4xl font-bold text-gray-800 mb-2">Shopping Cart</h1>
+      <p className="text-gray-600 mb-8">
+        {cartItems.length} {cartItems.length === 1 ? 'item' : 'items'} in your cart
+      </p>
+
+      {/* Cart Content */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Cart Items */}
+        <div className="lg:col-span-2 space-y-4">
+          {cartItems.map((item) => (
+            <CartItem
+              key={item.id}
+              item={item}
+              onUpdateQuantity={handleUpdateQuantity}
+              onRemove={handleRemoveItem}
+            />
+          ))}
+        </div>
+
+        {/* Cart Summary */}
+        <div className="lg:col-span-1">
+          <CartSummary subtotal={subtotal} />
+        </div>
+      </div>
+    </div>
+  );
+}
