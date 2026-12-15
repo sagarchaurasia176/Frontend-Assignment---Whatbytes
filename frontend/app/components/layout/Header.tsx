@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Search, ShoppingCart, X } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
@@ -15,30 +15,23 @@ const Header: React.FC<HeaderProps> = ({ onSearch }) => {
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
   const cartItemCount = useAppSelector(selectCartItemCount);
-  const isFirstRender = useRef(true);
 
-  // Sync search input with URL parameter (only on mount and URL changes)
+  // Sync search input with URL parameter
   useEffect(() => {
     const urlSearch = searchParams.get('search') || '';
     setSearchQuery(urlSearch);
   }, [searchParams]);
 
-  // Debounce search - filter as user types (after 500ms pause)
+  // Debounce search - filter as user types (after 300ms pause)
   useEffect(() => {
-    // Skip the first render to avoid initial API call
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
     const timer = setTimeout(() => {
       if (onSearch) {
         onSearch(searchQuery);
       }
-    }, 500);
+    }, 300);
 
     return () => clearTimeout(timer);
-  }, [searchQuery]); // Only depend on searchQuery, not onSearch
+  }, [searchQuery, onSearch]);
 
   const handleClearSearch = () => {
     setSearchQuery('');
