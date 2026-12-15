@@ -1,20 +1,35 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CategoryType } from '@/app/types/product';
 import CategoryFilter from './CategoryFilter';
 import PriceSlider from './PriceSlider';
 
 interface SidebarProps {
+  initialCategory?: CategoryType;
+  initialPriceRange?: [number, number];
   onFilterChange?: (filters: {
     category: CategoryType;
     priceRange: [number, number];
   }) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ onFilterChange }) => {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryType>('all');
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
+const Sidebar: React.FC<SidebarProps> = ({
+  initialCategory = 'all',
+  initialPriceRange = [0, 1000],
+  onFilterChange,
+}) => {
+  const [selectedCategory, setSelectedCategory] = useState<CategoryType>(initialCategory);
+  const [priceRange, setPriceRange] = useState<[number, number]>(initialPriceRange);
+
+  // Sync with URL changes
+  useEffect(() => {
+    setSelectedCategory(initialCategory);
+  }, [initialCategory]);
+
+  useEffect(() => {
+    setPriceRange(initialPriceRange);
+  }, [initialPriceRange]);
 
   const handleCategoryChange = (category: CategoryType) => {
     setSelectedCategory(category);

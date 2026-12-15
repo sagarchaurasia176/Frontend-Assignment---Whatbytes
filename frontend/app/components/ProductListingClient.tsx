@@ -1,0 +1,65 @@
+'use client';
+
+import React, { useMemo } from 'react';
+import { Product } from '@/app/types/product';
+import Sidebar from './filters/Sidebar';
+import ProductGrid from './product/ProductGrid';
+import { useProductFilters } from '@/app/hooks/useProductFilters';
+import { filterProducts } from '@/app/lib/utils';
+
+interface ProductListingClientProps {
+  products: Product[];
+}
+
+const ProductListingClient: React.FC<ProductListingClientProps> = ({
+  products,
+}) => {
+  const { filters, updateFilters } = useProductFilters();
+
+  // Filter products based on current filter state
+  const filteredProducts = useMemo(() => {
+    return filterProducts(products, filters);
+  }, [products, filters]);
+
+  // Handle filter changes from Sidebar
+  const handleFilterChange = (newFilters: {
+    category: string;
+    priceRange: [number, number];
+  }) => {
+    updateFilters({
+      category: newFilters.category as any,
+      priceRange: newFilters.priceRange,
+    });
+  };
+
+  // Handle search from Header
+  const handleSearch = (searchQuery: string) => {
+    updateFilters({ search: searchQuery });
+  };
+
+  return (
+    <div className="flex flex-col lg:flex-row gap-8">
+      {/* Sidebar - sync with URL state */}
+      <Sidebar
+        initialCategory={filters.category}
+        initialPriceRange={filters.priceRange}
+        onFilterChange={handleFilterChange}
+      />
+
+      {/* Main Content Area */}
+      <div className="flex-1">
+        <div className="mb-6">
+          <h2 className="text-3xl font-bold text-gray-800">Product Listing</h2>
+          <p className="text-gray-600 text-sm mt-2">
+            Showing {filteredProducts.length} of {products.length} products
+          </p>
+        </div>
+
+        {/* Product Grid */}
+        <ProductGrid products={filteredProducts} />
+      </div>
+    </div>
+  );
+};
+
+export default ProductListingClient;
