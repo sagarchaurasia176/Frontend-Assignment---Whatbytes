@@ -1,11 +1,9 @@
 import ProductListingClient from './components/ProductListingClient';
 import { fetchProducts } from './lib/api';
-
-// Force dynamic rendering
-export const dynamic = 'force-dynamic';
+import { Product } from './types/product';
 
 export default async function Page() {
-  let products = [];
+  let products: Product[] = [];
   
   try {
     // Fetch products on the server
