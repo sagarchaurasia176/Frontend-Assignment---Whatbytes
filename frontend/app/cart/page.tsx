@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShoppingBag, ArrowLeft } from 'lucide-react';
+import toast from 'react-hot-toast';
 import { useAppSelector, useAppDispatch } from '@/app/store/hooks';
 import { selectCartItems, selectCartTotal, updateQuantity, removeItem } from '@/app/store/cartSlice';
 import CartItem from '@/app/components/cart/CartItem';
@@ -18,7 +19,15 @@ export default function CartPage() {
   };
 
   const handleRemoveItem = (id: number) => {
+    const item = cartItems.find(item => item.id === id);
     dispatch(removeItem(id));
+    
+    // Show toast notification
+    if (item) {
+      toast.success(`Removed "${item.title}" from cart`, {
+        icon: '🗑️',
+      });
+    }
   };
 
   // Empty cart state

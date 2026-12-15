@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { ShoppingCart, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import toast from 'react-hot-toast';
 import { Product } from '@/app/types/product';
 import { formatPrice } from '@/app/lib/utils';
 import Rating from '@/app/components/ui/Rating';
@@ -30,6 +31,17 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
         image: product.image,
       }));
     }
+    
+    // Show success toast
+    toast.success(
+      `Added ${quantity} ${quantity > 1 ? 'items' : 'item'} to cart`,
+      {
+        style: {
+          background: '#0d5cb6',
+          color: '#fff',
+        },
+      }
+    );
     
     // Reset quantity to 1
     setQuantity(1);

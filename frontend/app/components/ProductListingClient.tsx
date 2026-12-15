@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
+import toast from 'react-hot-toast';
 import { Product } from '@/app/types/product';
 import Sidebar from './filters/Sidebar';
 import ProductGrid from './product/ProductGrid';
@@ -43,6 +44,14 @@ const ProductListingClient: React.FC<ProductListingClientProps> = ({
       price: product.price,
       image: product.image,
     }));
+    
+    // Show success toast
+    toast.success(`Added "${product.title}" to cart`, {
+      style: {
+        background: '#0d5cb6',
+        color: '#fff',
+      },
+    });
   };
 
   return (
