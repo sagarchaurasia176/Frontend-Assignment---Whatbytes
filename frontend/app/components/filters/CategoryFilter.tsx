@@ -20,13 +20,13 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({
   onCategoryChange,
 }) => {
   return (
-    <div className="mb-6">
-      <h3 className="text-white font-semibold text-lg mb-4">Category</h3>
-      <div className="space-y-3">
+    <div className="lg:mb-6">
+      <h3 className="text-white font-semibold mb-1 lg:text-lg lg:mb-4">Category</h3>
+      <div className="grid grid-cols-2 gap-x-2 sm:grid-cols-4 lg:grid-cols-1 lg:gap-y-3">
         {categories.map((category) => (
           <label
             key={category.value}
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex min-h-10 items-center gap-2 lg:min-h-0 lg:gap-3 cursor-pointer group"
           >
             <input
               type="radio"
@@ -34,7 +34,7 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({
               value={category.value}
               checked={selectedCategory === category.value}
               onChange={() => onCategoryChange(category.value)}
-              className="w-4 h-4 text-white border-white/30 focus:ring-2 focus:ring-white/50 cursor-pointer"
+              className="w-4 h-4 shrink-0 text-white border-white/30 focus:ring-2 focus:ring-white/50 cursor-pointer"
             />
             <span className="text-white/90 group-hover:text-white transition-colors">
               {category.label}

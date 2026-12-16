@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="container mx-auto px-8 py-16">
+    <div className="mx-auto max-w-[96rem] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <Link
         href="/"
         className="inline-flex items-center gap-2 text-gray-600 hover:text-[#0d5cb6] mb-8 transition-colors"
@@ -18,23 +18,23 @@ export default function ContactPage() {
       </Link>
 
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-5xl font-bold text-gray-800 mb-4">Contact Us</h1>
-        <p className="text-gray-600 text-lg mb-12">
+        <h1 className="text-4xl sm:text-5xl font-bold text-gray-800 mb-4">Contact Us</h1>
+        <p className="text-gray-600 text-lg mb-8 sm:mb-12">
           Have a question or need assistance? We're here to help!
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-8 mb-8 sm:mb-12">
           {/* Email */}
-          <div className="bg-white p-6 rounded-xl shadow-md text-center">
+          <div className="bg-white p-4 lg:p-6 rounded-xl shadow-md text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-[#0d5cb6] rounded-full mb-4">
               <Mail className="w-8 h-8 text-white" />
             </div>
             <h3 className="text-xl font-semibold text-gray-800 mb-2">Email</h3>
-            <p className="text-gray-600">support@ecommerce.com</p>
+            <p className="text-gray-600 wrap-anywhere">support@ecommerce.com</p>
           </div>
 
           {/* Phone */}
-          <div className="bg-white p-6 rounded-xl shadow-md text-center">
+          <div className="bg-white p-4 lg:p-6 rounded-xl shadow-md text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-[#0d5cb6] rounded-full mb-4">
               <Phone className="w-8 h-8 text-white" />
             </div>
@@ -43,7 +43,7 @@ export default function ContactPage() {
           </div>
 
           {/* Address */}
-          <div className="bg-white p-6 rounded-xl shadow-md text-center">
+          <div className="bg-white p-4 lg:p-6 rounded-xl shadow-md text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-[#0d5cb6] rounded-full mb-4">
               <MapPin className="w-8 h-8 text-white" />
             </div>
@@ -53,8 +53,8 @@ export default function ContactPage() {
         </div>
 
         {/* Contact Form */}
-        <div className="bg-white p-8 rounded-xl shadow-lg">
-          <h2 className="text-3xl font-bold text-gray-800 mb-6">Send us a Message</h2>
+        <div className="bg-white p-4 sm:p-8 rounded-xl shadow-lg">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Send us a Message</h2>
           <form className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
@@ -114,7 +114,7 @@ export default function ContactPage() {
           </form>
         </div>
 
-        <div className="mt-12 p-6 bg-blue-50 rounded-xl">
+        <div className="mt-8 sm:mt-12 p-6 bg-blue-50 rounded-xl">
           <h3 className="text-xl font-semibold text-gray-800 mb-2">Business Hours</h3>
           <div className="text-gray-600 space-y-1">
             <p>Monday - Friday: 9:00 AM - 6:00 PM</p>

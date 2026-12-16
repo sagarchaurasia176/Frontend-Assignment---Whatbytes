@@ -3,13 +3,13 @@ import { PackageX } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <div className="container mx-auto px-8 py-16">
+    <div className="mx-auto max-w-[96rem] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <div className="max-w-md mx-auto text-center">
         <div className="flex justify-center mb-6">
           <PackageX className="w-24 h-24 text-gray-400" />
         </div>
         
-        <h1 className="text-4xl font-bold text-gray-800 mb-4">
+        <h1 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">
           Product Not Found
         </h1>
         

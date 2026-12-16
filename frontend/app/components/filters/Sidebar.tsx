@@ -46,9 +46,9 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <aside className="w-full lg:w-[280px] bg-[#0d5cb6] rounded-xl p-6 shadow-lg h-fit sticky top-8">
+    <aside className="w-full shrink-0 lg:w-[280px] bg-[#0d5cb6] rounded-xl p-4 shadow-lg h-fit lg:p-6 lg:[@media(min-height:32rem)]:sticky lg:top-8">
       {/* Title */}
-      <h2 className="text-white text-2xl font-bold mb-6 pb-4 border-b border-white/20">
+      <h2 className="text-white text-xl font-bold mb-3 pb-2 lg:text-2xl lg:mb-6 lg:pb-4 border-b border-white/20">
         Filters
       </h2>
 
@@ -59,7 +59,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       />
 
       {/* Divider */}
-      <div className="border-t border-white/20 my-6" />
+      <div className="border-t border-white/20 my-3 lg:my-6" />
 
       {/* Price Slider */}
       <PriceSlider priceRange={priceRange} onPriceChange={handlePriceChange} />

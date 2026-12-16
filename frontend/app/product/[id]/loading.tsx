@@ -1,14 +1,14 @@
 export default function Loading() {
   return (
-    <div className="container mx-auto px-8 py-8">
+    <div className="mx-auto max-w-[96rem] p-4 sm:p-6 lg:p-8">
       {/* Back Button Skeleton */}
       <div className="h-6 w-40 bg-gray-200 rounded mb-6 animate-pulse" />
 
       {/* Product Detail Skeleton */}
-      <div className="bg-white rounded-xl shadow-lg p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
           {/* Image Skeleton */}
-          <div className="bg-gray-200 rounded-lg h-[500px] animate-pulse" />
+          <div className="bg-gray-200 rounded-lg h-64 sm:h-96 lg:h-[500px] animate-pulse" />
 
           {/* Details Skeleton */}
           <div className="flex flex-col space-y-6">

@@ -33,13 +33,13 @@ export default function CartPage() {
   // Empty cart state
   if (cartItems.length === 0) {
     return (
-      <div className="container mx-auto px-8 py-16">
+      <div className="mx-auto max-w-[96rem] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <div className="max-w-md mx-auto text-center">
           <div className="flex justify-center mb-6">
             <ShoppingBag className="w-24 h-24 text-gray-300" />
           </div>
           
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">
             Your Cart is Empty
           </h1>
           
@@ -61,7 +61,7 @@ export default function CartPage() {
 
   // Cart with items
   return (
-    <div className="container mx-auto px-8 py-8">
+    <div className="mx-auto max-w-[96rem] p-4 sm:p-6 lg:p-8">
       {/* Back Button */}
       <Link
         href="/"
@@ -72,13 +72,13 @@ export default function CartPage() {
       </Link>
 
       {/* Page Title */}
-      <h1 className="text-4xl font-bold text-gray-800 mb-2">Shopping Cart</h1>
+      <h1 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-2">Shopping Cart</h1>
       <p className="text-gray-600 mb-8">
         {cartItems.length} {cartItems.length === 1 ? 'item' : 'items'} in your cart
       </p>
 
       {/* Cart Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-8">
         {/* Cart Items */}
         <div className="lg:col-span-2 space-y-4">
           {cartItems.map((item) => (

@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="container mx-auto px-8 py-16">
+    <div className="mx-auto max-w-[96rem] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <Link
         href="/"
         className="inline-flex items-center gap-2 text-gray-600 hover:text-[#0d5cb6] mb-8 transition-colors"
@@ -18,7 +18,7 @@ export default function AboutPage() {
       </Link>
 
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-5xl font-bold text-gray-800 mb-8">About Us</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold text-gray-800 mb-8">About Us</h1>
         
         <div className="prose prose-lg">
           <p className="text-gray-600 text-lg leading-relaxed mb-6">
@@ -27,13 +27,13 @@ export default function AboutPage() {
             experience with a wide selection of electronics, clothing, and home goods.
           </p>
 
-          <h2 className="text-3xl font-bold text-gray-800 mt-12 mb-4">Our Mission</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mt-8 sm:mt-12 mb-4">Our Mission</h2>
           <p className="text-gray-600 leading-relaxed mb-6">
             Our mission is to make online shopping easy, convenient, and enjoyable for everyone. 
             We carefully curate our product selection to ensure quality and value for our customers.
           </p>
 
-          <h2 className="text-3xl font-bold text-gray-800 mt-12 mb-4">Why Choose Us?</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mt-8 sm:mt-12 mb-4">Why Choose Us?</h2>
           <ul className="space-y-4 text-gray-600">
             <li className="flex items-start gap-3">
               <span className="text-[#0d5cb6] font-bold">✓</span>
@@ -57,7 +57,7 @@ export default function AboutPage() {
             </li>
           </ul>
 
-          <div className="mt-12 p-8 bg-[#0d5cb6] rounded-xl text-white">
+          <div className="mt-8 sm:mt-12 p-4 sm:p-8 bg-[#0d5cb6] rounded-xl text-white">
             <h3 className="text-2xl font-bold mb-4">Get in Touch</h3>
             <p className="mb-6">
               Have questions? We'd love to hear from you! Visit our contact page 

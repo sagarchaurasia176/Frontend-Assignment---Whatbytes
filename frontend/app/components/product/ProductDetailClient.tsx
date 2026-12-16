@@ -48,7 +48,7 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
   };
 
   return (
-    <div className="container mx-auto px-8 py-8">
+    <div className="mx-auto max-w-[96rem] p-4 sm:p-6 lg:p-8">
       {/* Back Button */}
       <button
         onClick={() => router.back()}
@@ -59,11 +59,11 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
       </button>
 
       {/* Product Detail */}
-      <div className="bg-white rounded-xl shadow-lg p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
           {/* Left: Image */}
-          <div className="flex items-center justify-center bg-gray-50 rounded-lg p-8">
-            <div className="relative w-full max-w-md aspect-square">
+          <div className="flex items-center justify-center bg-gray-50 rounded-lg p-4 sm:p-6 lg:p-8">
+            <div className="relative w-full max-w-md aspect-square max-h-56 sm:max-h-[21rem] lg:max-h-none">
               <Image
                 src={product.image}
                 alt={product.title}
@@ -75,7 +75,7 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
           </div>
 
           {/* Right: Details */}
-          <div className="flex flex-col">
+          <div className="flex flex-col wrap-anywhere">
             {/* Category Badge */}
             <div className="mb-4">
               <span className="inline-block bg-[#0d5cb6]/10 text-[#0d5cb6] px-4 py-2 rounded-full text-sm font-semibold">
@@ -84,7 +84,7 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
             </div>
 
             {/* Title */}
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 mb-4">
               {product.title}
             </h1>
 
@@ -98,14 +98,14 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
             </div>
 
             {/* Price */}
-            <div className="mb-8">
-              <span className="text-5xl font-bold text-[#0d5cb6]">
+            <div className="mb-5 sm:mb-8">
+              <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d5cb6]">
                 {formatPrice(product.price)}
               </span>
             </div>
 
             {/* Description */}
-            <div className="mb-8">
+            <div className="mb-5 sm:mb-8">
               <h3 className="text-xl font-semibold text-gray-800 mb-3">
                 Description
               </h3>
@@ -115,7 +115,7 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
             </div>
 
             {/* Quantity Selector */}
-            <div className="mb-8">
+            <div className="mb-5 sm:mb-8">
               <h3 className="text-lg font-semibold text-gray-800 mb-3">
                 Quantity
               </h3>

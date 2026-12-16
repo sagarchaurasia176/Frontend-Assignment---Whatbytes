@@ -26,11 +26,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
     <Link 
       href={`/product/${product.id}`} 
       prefetch={false}
-      className="block"
+      className="@container block min-w-0"
     >
       <div className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden h-full flex flex-col cursor-pointer">
         {/* Product Image */}
-        <div className="relative w-full h-64 bg-gray-100 flex items-center justify-center p-4 group">
+        <div className="relative w-full h-52 sm:h-64 bg-gray-100 flex items-center justify-center p-4 group">
           <Image
             src={product.image}
             alt={product.title}
@@ -44,7 +44,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
         {/* Card Content */}
         <div className="p-4 flex flex-col flex-1">
           {/* Title */}
-          <h3 className="text-gray-800 font-semibold text-lg mb-2 line-clamp-2 min-h-[3.5rem]">
+          <h3 className="text-gray-800 font-semibold text-lg wrap-anywhere mb-2 line-clamp-2 min-h-[3.5rem]">
             {product.title}
           </h3>
 
@@ -58,17 +58,17 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
           </div>
 
           {/* Price & Button */}
-          <div className="mt-auto flex items-center justify-between">
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
             <span className="text-2xl font-bold text-[#0d5cb6]">
               {formatPrice(product.price)}
             </span>
             <button
               onClick={handleAddToCart}
-              className="bg-[#0d5cb6] hover:bg-[#0a4a94] text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors font-medium"
+              className="bg-[#0d5cb6] hover:bg-[#0a4a94] text-white px-3 @min-[18rem]:px-4 py-2 min-h-11 rounded-lg flex items-center gap-2 transition-colors font-medium"
               aria-label={`Add ${product.title} to cart`}
             >
               <ShoppingCart className="w-4 h-4" />
-              <span className="hidden sm:inline">Add to Cart</span>
+              <span className="hidden @min-[17rem]:inline">Add to Cart</span>
             </button>
           </div>
         </div>

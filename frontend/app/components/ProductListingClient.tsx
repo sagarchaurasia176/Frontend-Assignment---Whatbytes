@@ -55,7 +55,7 @@ const ProductListingClient: React.FC<ProductListingClientProps> = ({
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8">
+    <div className="flex flex-col gap-5 lg:flex-row lg:gap-8">
       {/* Sidebar - sync with URL state */}
       <Sidebar
         initialCategory={filters.category}
@@ -64,9 +64,9 @@ const ProductListingClient: React.FC<ProductListingClientProps> = ({
       />
 
       {/* Main Content Area */}
-      <div className="flex-1">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold text-gray-800">Product Listing</h2>
+      <div className="min-w-0 flex-1">
+        <div className="mb-4 sm:mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">Product Listing</h2>
           <p className="text-gray-600 text-sm mt-2">
             Showing {filteredProducts.length} of {products.length} products
           </p>

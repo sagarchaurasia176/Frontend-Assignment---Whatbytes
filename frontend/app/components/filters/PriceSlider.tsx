@@ -22,8 +22,8 @@ const PriceSlider: React.FC<PriceSliderProps> = ({
 
   return (
     <div>
-      <h3 className="text-white font-semibold text-lg mb-4">Price</h3>
-      <div className="space-y-4">
+      <h3 className="text-white font-semibold mb-2 lg:text-lg lg:mb-4">Price</h3>
+      <div className="space-y-2 lg:space-y-4">
         {/* Slider */}
         <input
           type="range"
@@ -33,13 +33,11 @@ const PriceSlider: React.FC<PriceSliderProps> = ({
           onChange={handleMaxPriceChange}
           className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer 
                      [&::-webkit-slider-thumb]:appearance-none 
-                     [&::-webkit-slider-thumb]:w-4 
-                     [&::-webkit-slider-thumb]:h-4 
+                     [&::-webkit-slider-thumb]:size-5 lg:[&::-webkit-slider-thumb]:size-4
                      [&::-webkit-slider-thumb]:bg-white 
                      [&::-webkit-slider-thumb]:rounded-full 
                      [&::-webkit-slider-thumb]:cursor-pointer
-                     [&::-moz-range-thumb]:w-4 
-                     [&::-moz-range-thumb]:h-4 
+                     [&::-moz-range-thumb]:size-5 lg:[&::-moz-range-thumb]:size-4
                      [&::-moz-range-thumb]:bg-white 
                      [&::-moz-range-thumb]:rounded-full 
                      [&::-moz-range-thumb]:border-0
